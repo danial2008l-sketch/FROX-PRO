@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FROX PRO | برا اللعبة</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Tajawal:wght@400;700&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Tajawal', sans-serif;
+    }
+    body {
+      background: linear-gradient(135deg, #0c0636, #1a1a2e, #16213e);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 15px;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    .game-container {
+      background: rgba(10, 6, 30, 0.92);
+      border-radius: 32px;
+      width: 95%;
+      max-width: 560px;
+      padding: 35px;
+      box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.6),
+        inset 0 0 20px rgba(138, 43, 226, 0.2);
+      border: 1px solid rgba(138, 43, 226, 0.4);
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.8s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      position: relative;
+    }
+    .header::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 25%;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #8e2de2, transparent);
+      border-radius: 3px;
+    }
+    h1 {
+      font-family: 'Cairo', sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb, #a1c4fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+    }
+    .subtitle {
+      color: #a1c4fd;
+      font-size: 17px;
+      letter-spacing: 1px;
+    }
+    p {
+      margin: 12px 0;
+      line-height: 1.65;
+      color: #d0d0ff;
+    }
+    input, select {
+      width: 100%;
+      padding: 16px;
+      margin: 14px 0;
+      border: 2px solid rgba(138, 43, 226, 0.5);
+      border-radius: 16px;
+      background: rgba(20, 15, 45, 0.7);
+      color: white;
+      font-size: 19px;
+      text-align: center;
+      outline: none;
+      transition: all 0.3s;
+    }
+    input:focus, select:focus {
+      border-color: #a1c4fd;
+      box-shadow: 0 0 0 4px rgba(161, 196, 253, 0.2);
+    }
+    button {
+      background: linear-gradient(90deg, #8e2de2, #4a00e0);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: bold;
+      margin: 14px 0;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      width: 100%;
+      font-family: 'Cairo', sans-serif;
+      letter-spacing: 1.2px;
+      position: relative;
+      overflow: hidden;
+    }
+    button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.7s;
+    }
+    button:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(142, 45, 226, 0.6);
+    }
+    button:hover::after {
+      left: 100%;
+    }
+    .player-tag {
+      display: inline-block;
+      background: rgba(161, 196, 253, 0.15);
+      color: #a1c4fd;
+      padding: 10px 18px;
+      margin: 8px;
+      border-radius: 50px;
+      font-weight: bold;
+      border: 1px solid rgba(161, 196, 253, 0.3);
+      animation: popIn 0.3s ease;
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .hidden { display: none !important; }
+    .role-reveal {
+      font-size: 28px;
+      font-weight: bold;
+      padding: 35px 20px;
+      border-radius: 24px;
+      margin: 30px 0;
+      background: rgba(0, 0, 0, 0.35);
+      border: 2px dashed #8e2de2;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(142, 45, 226, 0.4); }
+      70% { box-shadow: 0 0 0 12px rgba(142, 45, 226, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(142, 45, 226, 0); }
+    }
+    .outsider-role {
+      color: #ff6b6b;
+      text-shadow: 0 0 12px rgba(255, 107, 107, 0.6);
+    }
+    .insider-role {
+      color: #6bff96;
+      text-shadow: 0 0 12px rgba(107, 255, 150, 0.6);
+    }
+    .instruction-box {
+      background: rgba(30, 25, 60, 0.6);
+      border-left: 4px solid #8e2de2;
+      padding: 20px;
+      border-radius: 14px;
+      margin: 22px 0;
+      color: #e0e0ff;
+      font-size: 17px;
+    }
+    .player-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin: 22px 0;
+    }
+    .vote-btn {
+      background: rgba(50, 40, 90, 0.7);
+      color: #e0e0ff;
+      border: 1px solid rgba(138, 43, 226, 0.4);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .vote-btn:hover {
+      background: rgba(90, 70, 160, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(142, 45, 226, 0.3);
+    }
+    .score-item {
+      display: flex;
+      justify-content: space-between;
+      background: rgba(40, 35, 80, 0.6);
+      padding: 16px;
+      border-radius: 14px;
+      margin: 12px 0;
+      font-weight: bold;
+      color: #a1c4fd;
+      font-size: 18px;
+      animation: slideIn 0.4s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .tabs {
+      display: flex;
+      margin: 24px 0;
+      border-bottom: 2px solid rgba(138, 43, 226, 0.4);
+    }
+    .tab {
+      padding: 14px 22px;
+      cursor: pointer;
+      color: #a1c4fd;
+      font-weight: bold;
+      flex: 1;
+      text-align: center;
+      border-bottom: 3px solid transparent;
+      transition: color 0.3s;
+    }
+    .tab.active {
+      color: #8e2de2;
+      border-bottom: 3px solid #8e2de2;
+    }
+    .tab-content {
+      padding: 18px 0;
+    }
+    .achievement {
+      background: rgba(60, 50, 100, 0.6);
+      padding: 14px;
+      border-radius: 12px;
+      margin: 12px 0;
+      display: flex;
+      align-items: center;
+      color: #ffd700;
+      font-weight: bold;
+    }
+    .shop-item {
+      background: rgba(50, 40, 90, 0.7);
+      padding: 16px;
+      border-radius: 14px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e0e0ff;
+    }
+    .locked {
+      opacity: 0.5;
+    }
+    .points-display {
+      text-align: center;
+      font-size: 20px;
+      color: gold;
+      margin: 14px 0;
+      font-weight: bold;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    }
+    .format-btn {
+      background: linear-gradient(to right, #ff416c, #ff4b2b) !important;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <!-- Step 1 -->
+    <div id="step1">
+      <div class="header">
+        <h1>FROX PRO</h1>
+        <div class="subtitle">برا اللعبة • الإصدار الاحترافي</div>
+      </div>
+      <p>أدخل أسماء اللاعبين (4 كحد أدنى)</p>
+      <input type="text" id="playerName" placeholder="اكتب اسم اللاعب" maxlength="15" />
+      <button onclick="addPlayer()">➕ أضف لاعب</button>
+      
+      <div id="playerTags"></div>
+      
+      <button onclick="removeLastPlayer()" style="background: linear-gradient(to right, #ff416c, #ff4b2b);">🗑️ احذف آخر لاعب</button>
+      <button onclick="startGame()" id="startBtn" disabled>ابدأ اللعبة</button>
+
+      <div class="tabs">
+        <div class="tab active" data-tab="achievements">🏆 الجوائز</div>
+        <div class="tab" data-tab="shop">🛒 المتجر</div>
+      </div>
+      <div id="achievements" class="tab-content">
+        <div class="points-display">نقاطك: <span id="totalPoints">0</span></div>
+        <div id="achievementsList"></div>
+      </div>
+      <div id="shop" class="tab-content hidden">
+        <div class="points-display">نقاطك: <span id="shopPoints">0</span></div>
+        <div id="shopItems"></div>
+      </div>
+
+      <button class="format-btn" onclick="showFormatPrompt()">🔄 فرمتة اللعبة</button>
+    </div>
+
+    <!-- Steps 2–8 (بدون تغيير بصري كبير) -->
+    <div id="step2" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">📜 التعليمات</h1>
+      <div class="instruction-box">
+        <p>• سيتم اختيار لاعب أو أكثر <strong>برّا اللعبة</strong> سرًا.</p>
+        <p>• <strong>اللاعبون داخل اللعبة</strong> سيحصلون على <strong>نفس الكلمة السرية</strong>.</p>
+        <p>• <strong>البرّا</strong> لا يعرف الكلمة!</p>
+        <p>• بعد الأسئلة، يصوت الجميع سرًا.</p>
+        <p>• <strong>التصويت الصحيح = 10 نقاط!</strong></p>
+      </div>
+      <button onclick="showCategoryStep()">فهمت! اختر الفئة</button>
+    </div>
+
+    <div id="step3" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">🎯 اختر الفئة</h1>
+      <select id="categorySelect"></select>
+      <button onclick="confirmCategory()">تأكيد الفئة</button>
+    </div>
+
+    <div id="step4" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">🔐 توزيع الأدوار</h1>
+      <div class="instruction-box">
+        سيتم إعطاء الهاتف لكل لاعب بالترتيب.<br>
+        اضغط على زر "أنا [الاسم]" لرؤية دورك السري.
+      </div>
+      <div style="margin: 25px 0; font-size: 22px;">أعطِ الهاتف لـ <span id="assigneeName" style="color:#a1c4fd;"></span></div>
+      <button onclick="claimIdentity()">أنا <span id="claimBtnName"></span></button>
+    </div>
+
+    <div id="step5" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">🤫 دورك السري</h1>
+      <div class="role-reveal" id="roleText"></div>
+      <button onclick="nextAssignment()">التالي</button>
+    </div>
+
+    <div id="step6" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">❓ جولة الأسئلة</h1>
+      <div class="instruction-box" id="questionInstruction"></div>
+      <button onclick="nextQuestion()">تم السؤال</button>
+    </div>
+
+    <div id="step7" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">🗳️ التصويت السري</h1>
+      <div class="instruction-box" id="voteInstruction"></div>
+      <div class="player-grid" id="voteGrid"></div>
+    </div>
+
+    <div id="step8" class="hidden">
+      <h1 style="text-align:center; margin-bottom:20px;">🏆 النتائج النهائية</h1>
+      <div class="role-reveal outsider-role">اللاعب/اللاعبون برا اللعبة: <span id="finalOutsiders"></span></div>
+      
+      <h2 style="color:#a1c4fd; margin:20px 0;">لوحة النقاط:</h2>
+      <div id="scoreBoard"></div>
+      
+      <button onclick="resetGame()" style="margin-top:30px; background: linear-gradient(to right, #00c9ff, #92fe9d);">🔄 لعب من جديد</button>
+    </div>
+  </div>
+
+  <script>
+    // --- 10 فئات ---
+    const WORD_BANK = {
+      حيوان: ["أسد", "نمر", "زرافة", "دولفين", "راكون", "قنفذ", "تمساح", "ببغاء", "نسر", "ضفدع"],
+      طعام: ["منسف", "كباب", "شاورما", "بيتزا", "سوشي", "تبولة", "فلافل", "كبة", "محاشي", "فتة"],
+      بلد: ["اليابان", "فرنسا", "مصر", "كندا", "تركيا", "ألمانيا", "البرازيل", "أستراليا", "المغرب", "الهند"],
+      فيلم: ["أفاتار", "الجوكر", "تايتانيك", "هاري بوتر", "إنترستيلار", "باربي", "المنتقمون", "الجميلة والوحش", "فورست جمب", "العراب"],
+      شخصية: ["نابليون", "قيصر", "الإسكندر الأكبر", "صلاح الدين", "عمر بن الخطاب", "أينشتاين", "غاندي", "لينكولن", "ستيف جوبز", "ماري كوري"],
+      رياضة: ["كرة القدم", "كرة السلة", "التنس", "السباحة", "الجمباز", "الملاكمة", "الكاراتيه", "الدراجات", "الركض", "رفع الأثقال"],
+      موسيقى: ["فيروز", "أم كلثوم", "عبد الحليم", "مايكل جاكسون", "بيتهوفن", "شيرين", "نانسي عجرم", "كاظم الساهر", "ليدي غاغا", "تايلور سويفت"],
+      ماركة: ["أديداس", "نايكي", "غوتشي", "أبل", "سامسونج", "تويوتا", "مرسيدس", "كوكاكولا", "نتفليكس", "أمازون"],
+      فاكهة: ["تفاح", "موز", "برتقال", "فراولة", "مانجو", "أناناس", "تين", "رمان", "خوخ", "مشمش"],
+      لون: ["أحمر", "أزرق", "أخضر", "أصفر", "بنفسجي", "وردي", "أسود", "أبيض", "بني", "رمادي"]
+    };
+
+    // --- الحالة ---
+    let players = [];
+    let category = "";
+    let secretWord = "";
+    let outsiders = [];
+    let questionsOrder = [];
+    let currentAssignIndex = 0;
+    let currentQuestionIndex = 0;
+    let votes = {};
+    let scores = {};
+    let allPlayersCopy = [];
+    let currentVoterIndex = 0;
+
+    // --- نظام التقدم ---
+    let achievements = JSON.parse(localStorage.getItem('frox_achievements') || '[]');
+    let totalPoints = parseInt(localStorage.getItem('frox_total_points') || '0');
+    let unlockedCategories = JSON.parse(localStorage.getItem('frox_unlocked_categories') || '["حيوان","طعام","بلد"]');
+
+    const SHOP_ITEMS = [
+      { id: 'film', name: 'فئة الأفلام', cost: 50, category: 'فيلم' },
+      { id: 'person', name: 'فئة الشخصيات', cost: 60, category: 'شخصية' },
+      { id: 'sport', name: 'فئة الرياضة', cost: 55, category: 'رياضة' },
+      { id: 'music', name: 'فئة الموسيقى', cost: 65, category: 'موسيقى' },
+      { id: 'brand', name: 'فئة الماركات', cost: 70, category: 'ماركة' },
+      { id: 'fruit', name: 'فئة الفواكه', cost: 45, category: 'فاكهة' },
+      { id: 'color', name: 'فئة الألوان', cost: 40, category: 'لون' }
+    ];
+
+    function saveProgress() {
+      localStorage.setItem('frox_achievements', JSON.stringify(achievements));
+      localStorage.setItem('frox_total_points', totalPoints.toString());
+      localStorage.setItem('frox_unlocked_categories', JSON.stringify(unlockedCategories));
+    }
+
+    // --- ✅ الفرمتة الكاملة ---
+    function showFormatPrompt() {
+      const pass = prompt("⚠️ تحذير: سيتم مسح جميع البيانات!\nاكتب كلمة المرور للتأكيد:");
+      if (pass === "147741") {
+        // مسح كل شيء من localStorage
+        localStorage.removeItem('frox_achievements');
+        localStorage.removeItem('frox_total_points');
+        localStorage.removeItem('frox_unlocked_categories');
+        
+        // إعادة التعيين
+        achievements = [];
+        totalPoints = 0;
+        unlockedCategories = ["حيوان","طعام","بلد"];
+        saveProgress();
+        
+        // تحديث الواجهة
+        document.getElementById('totalPoints').textContent = '0';
+        document.getElementById('shopPoints').textContent = '0';
+        renderAchievements();
+        renderShop();
+        
+        alert("✅ تم مسح جميع البيانات بنجاح!");
+      } else if (pass !== null) {
+        alert("❌ كلمة المرور غير صحيحة!");
+      }
+    }
+
+    // --- باقي الدوال (بدون تغيير منطقي، فقط تعديل النقاط إلى 10) ---
+    function addPlayer() {
+      const input = document.getElementById("playerName");
+      const name = input.value.trim();
+      if (name && name.length <= 15 && !players.includes(name)) {
+        players.push(name);
+        renderPlayerTags();
+        input.value = "";
+        updateStartButton();
+      }
+    }
+
+    function removeLastPlayer() {
+      if (players.length > 0) {
+        players.pop();
+        renderPlayerTags();
+        updateStartButton();
+      }
+    }
+
+    function renderPlayerTags() {
+      const container = document.getElementById("playerTags");
+      container.innerHTML = players.map(name => `<span class="player-tag">${name}</span>`).join("");
+    }
+
+    function updateStartButton() {
+      document.getElementById("startBtn").disabled = players.length < 4;
+    }
+
+    function startGame() {
+      if (players.length < 4) return;
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+    }
+
+    function showCategoryStep() {
+      document.getElementById("step2").classList.add("hidden");
+      document.getElementById("step3").classList.remove("hidden");
+      populateCategorySelect();
+    }
+
+    function populateCategorySelect() {
+      const select = document.getElementById("categorySelect");
+      select.innerHTML = '';
+      Object.keys(WORD_BANK).forEach(cat => {
+        if (unlockedCategories.includes(cat)) {
+          const opt = document.createElement('option');
+          opt.value = cat;
+          opt.textContent = cat;
+          select.appendChild(opt);
+        }
+      });
+    }
+
+    function confirmCategory() {
+      category = document.getElementById("categorySelect").value;
+      if (!WORD_BANK[category]) {
+        alert("الفئة غير متوفرة!");
+        return;
+      }
+      secretWord = WORD_BANK[category][Math.floor(Math.random() * WORD_BANK[category].length)];
+      document.getElementById("step3").classList.add("hidden");
+      assignRoles();
+    }
+
+    function assignRoles() {
+      const outsiderCount = Math.max(1, Math.floor(players.length / 4));
+      const shuffled = [...players].sort(() => 0.5 - Math.random());
+      outsiders = shuffled.slice(0, outsiderCount);
+
+      scores = {};
+      players.forEach(p => scores[p] = 0);
+
+      currentAssignIndex = 0;
+      showNextAssignment();
+    }
+
+    function showNextAssignment() {
+      if (currentAssignIndex >= players.length) {
+        generateQuestionOrder();
+        document.getElementById("step4").classList.add("hidden");
+        document.getElementById("step6").classList.remove("hidden");
+        showNextQuestion();
+        return;
+      }
+
+      const player = players[currentAssignIndex];
+      document.getElementById("assigneeName").textContent = player;
+      document.getElementById("claimBtnName").textContent = player;
+      document.getElementById("step4").classList.remove("hidden");
+    }
+
+    function claimIdentity() {
+      const player = players[currentAssignIndex];
+      const isOutsider = outsiders.includes(player);
+      let message = isOutsider 
+        ? `<span class="outsider-role">أنت <strong>برا اللعبة</strong>!<br>حاول التظاهر أنك تعرف الكلمة!</span>`
+        : `<span class="insider-role">أنت <strong>داخل اللعبة</strong>!<br>الكلمة السرية هي: <em>${secretWord}</em></span>`;
+
+      document.getElementById("roleText").innerHTML = message;
+      document.getElementById("step4").classList.add("hidden");
+      document.getElementById("step5").classList.remove("hidden");
+    }
+
+    function nextAssignment() {
+      currentAssignIndex++;
+      document.getElementById("step5").classList.add("hidden");
+      showNextAssignment();
+    }
+
+    function generateQuestionOrder() {
+      const order = [];
+      const available = [...players];
+      const asked = new Set();
+
+      for (const asker of players) {
+        let candidates = available.filter(p => p !== asker && !asked.has(p));
+        if (candidates.length === 0) candidates = available.filter(p => p !== asker);
+        if (candidates.length === 0) continue;
+        const target = candidates[Math.floor(Math.random() * candidates.length)];
+        order.push({ asker, target });
+        asked.add(target);
+      }
+      questionsOrder = order;
+    }
+
+    function showNextQuestion() {
+      if (currentQuestionIndex >= questionsOrder.length) {
+        moveToVoting();
+        return;
+      }
+      const { asker, target } = questionsOrder[currentQuestionIndex];
+      document.getElementById("questionInstruction").textContent = 
+        `أعطِ الهاتف لـ "${asker}"\nاسأل "${target}" عن ${category}!`;
+    }
+
+    function nextQuestion() {
+      currentQuestionIndex++;
+      showNextQuestion();
+    }
+
+    function moveToVoting() {
+      document.getElementById("step6").classList.add("hidden");
+      document.getElementById("step7").classList.remove("hidden");
+      allPlayersCopy = [...new Set([...players, ...outsiders])];
+      currentVoterIndex = 0;
+      startVoting();
+    }
+
+    function startVoting() {
+      if (currentVoterIndex >= allPlayersCopy.length) {
+        showResults();
+        return;
+      }
+
+      const voter = allPlayersCopy[currentVoterIndex];
+      document.getElementById("voteInstruction").textContent = `أعطِ الهاتف لـ "${voter}"\nمن تعتقد أنه برا اللعبة؟`;
+
+      const grid = document.getElementById("voteGrid");
+      grid.innerHTML = "";
+
+      const candidates = allPlayersCopy.filter(p => p !== voter);
+      candidates.forEach(candidate => {
+        const btn = document.createElement("button");
+        btn.className = "vote-btn";
+        btn.textContent = candidate;
+        btn.onclick = () => {
+          votes[voter] = candidate;
+          currentVoterIndex++;
+          startVoting();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function showResults() {
+      document.getElementById("step7").classList.add("hidden");
+      document.getElementById("step8").classList.remove("hidden");
+
+      document.getElementById("finalOutsiders").textContent = outsiders.join("، ");
+
+      // ✅ كل تصويت صحيح = 10 نقاط
+      for (const [voter, voted] of Object.entries(votes)) {
+        if (outsiders.includes(voted)) {
+          scores[voter] = (scores[voter] || 0) + 10; // ← هنا التغيير!
+        }
+      }
+
+      // حساب إجمالي النقاط المكتسبة في هذه الجولة
+      let totalEarned = 0;
+      for (const score of Object.values(scores)) {
+        totalEarned += score;
+      }
+      addPoints(totalEarned);
+
+      const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      const board = document.getElementById("scoreBoard");
+      board.innerHTML = "";
+      sorted.forEach(([name, score]) => {
+        const div = document.createElement("div");
+        div.className = "score-item";
+        div.innerHTML = `<span>${name}</span><strong>${score} نقطة</strong>`;
+        board.appendChild(div);
+      });
+    }
+
+    function addPoints(pts) {
+      totalPoints += pts;
+      saveProgress();
+      document.getElementById('totalPoints').textContent = totalPoints;
+      document.getElementById('shopPoints').textContent = totalPoints;
+    }
+
+    function renderAchievements() {
+      const list = document.getElementById('achievementsList');
+      list.innerHTML = '<div class="achievement">🎮 أول لعبة! ' + (achievements.includes('first_game') ? '✅' : '🔒') + '</div>';
+      if (!achievements.includes('first_game')) achievements.push('first_game');
+    }
+
+    function renderShop() {
+      const container = document.getElementById('shopItems');
+      container.innerHTML = '';
+      SHOP_ITEMS.forEach(item => {
+        const isUnlocked = unlockedCategories.includes(item.category);
+        const div = document.createElement('div');
+        div.className = `shop-item ${isUnlocked ? '' : 'locked'}`;
+        div.innerHTML = `
+          <span>${item.name}</span>
+          <button onclick="buyCategory('${item.id}', ${item.cost})" ${isUnlocked ? 'disabled' : ''}>
+            ${isUnlocked ? 'مفتوح' : `${item.cost} نقطة`}
+          </button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function buyCategory(itemId, cost) {
+      const item = SHOP_ITEMS.find(i => i.id === itemId);
+      if (!item) return;
+      if (totalPoints >= cost && !unlockedCategories.includes(item.category)) {
+        unlockedCategories.push(item.category);
+        totalPoints -= cost;
+        saveProgress();
+        document.getElementById('shopPoints').textContent = totalPoints;
+        populateCategorySelect();
+        renderShop();
+        alert(`تم فتح "${item.name}"!`);
+      }
+    }
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        this.classList.add('active');
+        const target = this.getAttribute('data-tab');
+        document.getElementById(target).classList.remove('hidden');
+      });
+    });
+
+    function resetGame() {
+      players = [];
+      outsiders = [];
+      questionsOrder = [];
+      currentAssignIndex = 0;
+      currentQuestionIndex = 0;
+      votes = {};
+      scores = {};
+      currentVoterIndex = 0;
+      allPlayersCopy = [];
+      document.getElementById("playerName").value = "";
+      renderPlayerTags();
+      updateStartButton();
+
+      document.querySelectorAll("[id^='step']").forEach(el => {
+        el.classList.add('hidden');
+      });
+      document.getElementById("step1").classList.remove('hidden');
+
+      document.getElementById('totalPoints').textContent = totalPoints;
+      document.getElementById('shopPoints').textContent = totalPoints;
+      renderAchievements();
+      renderShop();
+    }
+
+    // --- Init ---
+    document.getElementById('totalPoints').textContent = totalPoints;
+    document.getElementById('shopPoints').textContent = totalPoints;
+    renderAchievements();
+    renderShop();
+  </script>
+</body>
+</html>
